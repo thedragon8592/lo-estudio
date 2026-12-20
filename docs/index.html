@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LO Estudio — Dale vida a tus historias</title>
+<meta name="description" content="Elige personajes, cambia la luz y dirige la cámara en LO Estudio. Prueba en tu navegador cómo se anima un corto con personajes 2D y escenarios 3D.">
+<meta name="theme-color" content="#fffaf0"><meta property="og:title" content="LO Estudio · Dale vida a tus historias"><meta property="og:image" content="https://thedragon8592.github.io/lo-estudio/assets/portada.webp"><meta property="og:description" content="Un avión de papel, una profesora y un zorro. Mira el corto y dirige tu propia escena.">
+<link rel="icon" href="marca.svg"><link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css"><script type="module" src="web.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.4q0-2.3 2-1l13 7.5q1.7 1.1 0 2.2L8 20.6q-2 1.3-2-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="3" width="5" height="18" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="pantalla" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6m-6-6h16"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M14 6l6 6-6 6m6-6H4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.7 8.5"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-10 12 12)"/><path d="M7 9h.1M17 15h.1M8 16h.1m8-8h.1m-4.1 4h.1" stroke-width="3.1"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke-width="3"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12ZM18 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 9q-1 2 1 2h14q2 0 1-2l-6-9V3M8 14h8"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><path d="M12 2 5 11h3l-5 7h18l-5-7h3zM12 18v4"/></symbol>
+<symbol id="clap" viewBox="0 0 24 24"><path d="M3 10h18v10q0 2-2 2H5q-2 0-2-2ZM3 10 1.8 6 20 1.5l1 4zM7 5l3 3m4-5 3 3"/></symbol>
+<symbol id="star" viewBox="0 0 80 80"><path fill="#ffd33f" stroke="#201e1c" stroke-width="4" stroke-linejoin="round" d="M40 3C42 28 49 36 77 38Q44 43 42 77C37 50 33 45 3 41Q38 35 40 3Z"/></symbol>
+</svg>
+<header id="inicio"><div class="wrap head">
+<a href="#inicio" class="brand" aria-label="LO Estudio, inicio"><img src="marca.svg" width="48" height="48" alt="">LO Estudio</a>
+<nav aria-label="Principal" id="nav"><a href="#inicio" class="active">Inicio</a><a href="#demo">Demo interactiva</a><a href="#guia">Cómo funciona</a><a href="#preguntas">Preguntas</a></nav>
+<a href="https://github.com/thedragon8592/lo-estudio/releases/download/v2.1/LO-Estudio-v2.1.zip" class="btn black"><svg><use href="#down"/></svg>Descargar<span> ZIP</span></a>
+<button id="menubtn" class="mini" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg><use href="#menu"/></svg></button>
+</div></header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+<div class="intro">
+<div class="kicker"><svg><use href="#clap"/></svg> Animación 2D + 3D</div>
+<h1 id="headline">Dale vida a<br><em>tus historias<svg viewBox="0 0 420 27" preserveAspectRatio="none" aria-hidden="true"><path d="M5 22C100 2 267-8 414 14Q421 15 416 20C312 7 116 11 7 26Q2 26 5 22Z" fill="currentColor"/></svg></em><span>.</span></h1>
+<p>Personajes 2D en escenarios 3D. Juega con las expresiones, cambia la luz y dirige la cámara desde tu navegador.</p>
+<div class="hero-actions"><a href="#demo" class="btn hot"><svg><use href="#play"/></svg>Probar la demo</a><button id="watch" class="plain"><span>Ver el corto</span><svg><use href="#forward"/></svg></button></div>
+</div>
+<div class="reel">
+<svg class="zap" aria-hidden="true" viewBox="0 0 90 83"><path d="M5 57Q6 30 17 3L30 7 11 58ZM25 63 60 18 73 30 30 68ZM38 75 84 60 87 76 39 81Z" fill="#ffd337" stroke="#1e1c18" stroke-width="4" stroke-linejoin="round"/></svg>
+<div id="movie" class="movie" role="group" aria-label="Corto animado El avión de papel">
+<canvas id="film" width="1350" height="900" aria-label="Juanito lanza un avión de papel en clase. Después de un vuelo acrobático, aterriza en el zorro."></canvas>
+<div class="film-badge"><b></b> <span>El avión de papel</span></div>
+<div class="transport" id="controls">
+<button aria-label="Reproducir corto" id="filmplay"><svg><use href="#play"/></svg></button>
+<input type="range" min="0" max="300" value="0" aria-label="Posición del corto" id="seek">
+<output id="clock">0:00 / 0:10</output>
+<button id="sound" aria-label="Activar sonido" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+<button id="expand" aria-label="Pantalla completa"><svg><use href="#pantalla"/></svg></button></div>
+</div>
+<svg class="star" aria-hidden="true" viewBox="0 0 80 80"><use href="#star"/></svg>
+</div>
+</section>
+<section id="demo" aria-labelledby="director">
+<div class="wrap">
+<div class="titlebar"><div><div class="kicker"><i></i>Demo interactiva</div><h2 id="director">Ahora diriges tú<span>.</span></h2></div>
+<div class="stripnav"><span id="castCount">15 personajes</span><button class="mini" id="prev" aria-label="Personajes anteriores"><svg><use href="#back"/></svg></button><button class="mini" id="next" aria-label="Personajes siguientes"><svg><use href="#forward"/></svg></button></div></div>
+<div class="cast" id="cast" role="group" aria-label="Elige al protagonista"></div>
+<div class="console" id="mesa">
+<div class="preview" id="preview">
+<div class="stage"><img id="backup" src="assets/avance.webp" loading="lazy" alt="Vista previa de la toma"><div id="mount"></div><div id="loading" aria-live="polite">Preparando el estudio…</div></div>
+<div class="transport">
+<button id="pplay" aria-label="Reproducir escena"><svg><use href="#play"/></svg></button>
+<input type="range" min="0" max="149" value="0" id="pseek" aria-label="Fotograma de la escena">
+<output id="pclock">0:00 / 0:05</output>
+<button id="snap" title="Guardar fotograma" aria-label="Guardar fotograma en PNG"><svg><use href="#camera"/></svg></button>
+</div>
+</div>
+<div class="board">
+<div class="boardtitle"><h3>Tu escena</h3><button id="mix" class="plain"><svg><use href="#dice"/></svg>Al azar</button></div>
+<div class="fields"><label>Protagonista<select id="first"></select></label><label>Acompañante<select id="second"></select></label></div>
+<fieldset><legend>Iluminación</legend><div id="light" class="choices"></div></fieldset>
+<fieldset><legend>Cámara</legend><div id="lens" class="choices"></div></fieldset>
+<div class="fields"><label>Expresión<select id="emotion"></select></label><label class="switch"><input type="checkbox" id="shade" checked>Sombras</label></div>
+<div class="boardfoot"><button id="clear" class="plain"><svg><use href="#replay"/></svg>Restablecer</button><a class="btn black" href="estudio/completo.html" target="_blank" rel="noopener" id="full">Estudio completo <svg><use href="#up"/></svg></a></div>
+<p id="note" role="status"></p>
+</div></div>
+<div class="lablink">¿Cómo cambia una cara al mover el foco? <a href="estudio/luz.html" target="_blank" rel="noopener">Explora el laboratorio de luz <svg><use href="#up"/></svg></a></div>
+</div></section>
+<section id="guia" class="wrap">
+<div class="kicker"><svg><use href="#clap"/></svg>Cómo funciona</div>
+<h2>Del guion a la pantalla<span>.</span></h2>
+<div id="steps">
+<article><div class="ill ink1"><svg viewBox="0 0 320 182"><g class="swing" transform="rotate(-8 150 90)"><rect x="89" y="25" width="135" height="144" rx="6" fill="#222"/><rect x="82" y="19" width="135" height="144" rx="6" fill="#fffef4"/><path d="M104 50h57m-57 17h92m-92 17h71m-71 18h77m-77 16h45" fill="none"/><path d="m131 139 17-16 1 9 45-7-40 16-5 6-2-8Z" fill="#ff6744"/></g><g transform="rotate(32 225 90)"><rect x="209" y="20" width="28" height="110" rx="3" fill="#ffcc3e"/><path d="M209 130h28l-14 30Z" fill="#ffe5b2"/><path d="M209 38h28v9h-28Z" fill="#fff"/><path d="M209 21q14-8 28 0v15h-28Z" fill="#ff6744"/><path d="M223 53v73"/></g><path d="M48 93 25 89m32-13L46 62m0 53-22 11"/></svg></div><h3>01. Cuenta tu idea</h3><p>«¿Y si un avión de papel se escapara en plena clase?» Abre la carpeta en tu asistente de IA, comparte la idea y elige cuánto durará la voz.</p></article>
+<article><div class="ill ink2"><svg viewBox="0 0 320 182"><g fill="none" stroke-width="6"><path d="M35 85v12m13-28v44m13-66v88m13-74v60m13-47v31m144-30v30m13-54v83m13-71v57m13-48v37m13-24v12"/></g><g transform="rotate(10 160 90)"><rect x="125" y="15" width="70" height="103" rx="35" fill="#ff663a"/><path d="M111 83c0 68 98 68 98 0M160 136v23m-31 0h62M126 50h20m-20 16h20m-20 16h20m28-32h20m-20 16h20m-20 16h20" fill="none" stroke-width="6"/></g><path d="M225 14q1 18 19 20-18 2-19 20-2-18-18-20 18-2 18-20Z" fill="white"/></svg></div><h3>02. Dale voz</h3><p>Graba tu voz o prepara la narración en Google AI Studio o ElevenLabs. Con el audio, ajusta los gestos y las pausas de cada personaje.</p></article>
+<article><div class="ill ink3"><svg viewBox="0 0 320 182"><g transform="rotate(-8 160 95)"><rect x="81" y="55" width="162" height="107" rx="9" fill="#282427"/><rect x="76" y="51" width="162" height="106" rx="9" fill="#fffcee"/><path d="M144 81v49l43-24Z" fill="#ff5838"/><path d="M74 60 68 29 229 5l5 31Z" fill="#202023"/><path d="m96 27 27 25m15-32 25 25m14-32 25 25" stroke="#fffdf0" stroke-width="15"/></g><path d="m260 65 22-16m-10 40 28 1m-44-51 4-16"/></svg></div><h3>03. Dirige el corto</h3><p>Decide a quién sigue la cámara y qué revela la luz. Revisa los planos en el visor y exporta el montaje final a MP4 desde tu equipo.</p></article>
+</div>
+</section>
+<section id="preguntas"><div class="wrap faq"><div><h2>¿Alguna duda<span>?</span></h2><a class="btn hot" href="https://github.com/thedragon8592/lo-estudio/releases/download/v2.1/LO-Estudio-v2.1.zip"><svg><use href="#down"/></svg>Descargar ZIP</a></div>
+<div class="answers">
+<details><summary>¿Qué puedo hacer en la demo?</summary><p>Combina 15 personajes, cambia sus expresiones y prueba cuatro luces y cuatro encuadres. Puedes detener la escena y guardar un fotograma en PNG. El estudio completo incluye controles de velocidad y reflejos.</p></details>
+<details><summary>¿Necesito instalar algo?</summary><p>Para la demo basta un navegador con WebGL 2. Para producir en Windows, extrae el ZIP en una carpeta nueva, instala Python y Node.js con npm, y abre <b>INICIAR.cmd</b> con conexión a internet. Se probó con Python 3.13 de 64 bits y Node.js 24. No necesitas Blender.</p></details>
+<details><summary>¿Cómo empiezo un corto nuevo?</summary><p>Abre la carpeta de <b>AGENTS.md</b> en tu asistente con acceso a archivos y ejecución de comandos. Pega el contenido de <b>NUEVO-CHAT.txt</b>. En <b>preferencias.json</b> puedes cambiar voces, duración y estilo.</p></details>
+<details><summary>¿Qué incluye la descarga?</summary><p>LO Estudio 2.1 incluye la skill de animación, el reparto, los escenarios, los dos visores, un flujo para Node-RED y herramientas para revisar el montaje. Las cuentas y créditos de los proveedores de voz se gestionan por separado.</p></details>
+</div></div></section></main>
+<footer class="wrap"><a class="brand" href="#inicio"><img src="marca.svg" alt="" width="38" height="38">LO Estudio</a><span>Versión 2.1</span><a href="https://github.com/thedragon8592/lo-estudio" target="_blank" rel="noopener">GitHub <svg><use href="#up"/></svg></a></footer>
+</body></html>

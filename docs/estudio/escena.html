@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toma de LO Estudio</title>
+<style>*{margin:0}body{background:#191614;overflow:hidden}body>canvas{display:none}#out{display:block;width:100vw;height:100vh}</style>
+<canvas id="out" aria-label="Fotograma del estudio"></canvas>
+<script>
+const params=new URLSearchParams(location.search)
+window.W=params.get('w')==='540'?540:360
+const out=document.querySelector('#out')
+out.width=window.W;out.height=window.W*16/9
+const ctx=out.getContext('2d',{alpha:false})
+function fail(e){
+ if(window.problem)return
+ window.problem=String(e?.message||e?.reason||e)
+ parent.postMessage({type:'error-lo',info:window.problem},location.origin)
+}
+window.addEventListener('error',fail)
+window.addEventListener('unhandledrejection',fail)
+window.renderFrame=async function(f,cfg){
+ const {opciones:o}=window.estudio
+ Object.assign(o,cfg)
+ await window.drawLive(f)
+ ctx.drawImage(window.FRAME,0,0,out.width,out.height)
+ return true
+}
+window.snapshot=()=>out.toDataURL('image/png')
+</script>
+<script src="motor.js"></script>
+<script>
+Promise.resolve(window.ready).then(()=>{
+ if(!window.estudio)throw Error('WebGL 2 no está disponible.')
+ window.preparado=true
+ parent.postMessage({type:'listo-lo'},location.origin)
+}).catch(fail)
+</script></html>

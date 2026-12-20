@@ -1,8 +1,12 @@
 # LO Estudio
 
+[**Probar la demo en el navegador**](https://thedragon8592.github.io/lo-estudio/) · [Laboratorio de luz](https://thedragon8592.github.io/lo-estudio/estudio/luz.html)
+
+Mira *El avión de papel* y dirige una escena con el reparto de LO Estudio. Cambia de protagonista, mueve la cámara, prueba distintas luces y guarda una captura. Para el visor en vivo necesitas WebGL 2.
+
 [**Descargar LO Estudio 2.1 para Windows**](https://github.com/thedragon8592/lo-estudio/releases/download/v2.1/LO-Estudio-v2.1.zip)
 
-El paquete completo está en [Releases](https://github.com/thedragon8592/lo-estudio/releases/tag/v2.1). Elige **LO-Estudio-v2.1.zip**. Los archivos *Source code* que genera GitHub contienen únicamente esta página.
+El paquete completo está en [Releases](https://github.com/thedragon8592/lo-estudio/releases/tag/v2.1). Elige **LO-Estudio-v2.1.zip**. Los archivos *Source code* que genera GitHub contienen la web de demostración.
 
 ## Primeros pasos
 
